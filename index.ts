@@ -45,6 +45,11 @@ import {
 	FilterGroup,
 	filterGroupTagName
 } from "./src/filter-group/filter-group.js"
+import { Flyout, flyoutTagName } from "./src/flyout/flyout.js"
+import {
+	FlyoutItem,
+	flyoutItemTagName
+} from "./src/flyout-item/flyout-item.js"
 import { Header, headerTagName } from "./src/header/header.js"
 import { IconButton, iconButtonTagName } from "./src/icon-button/icon-button.js"
 import { IconCard, iconCardTagName } from "./src/icon-card/icon-card.js"
@@ -124,6 +129,8 @@ declare global {
 		[dropdownTagName]: Dropdown
 		[filterButtonTagName]: FilterButton
 		[filterGroupTagName]: FilterGroup
+		[flyoutTagName]: Flyout
+		[flyoutItemTagName]: FlyoutItem
 		[headerTagName]: Header
 		[iconButtonTagName]: IconButton
 		[iconCardTagName]: IconCard
@@ -190,6 +197,8 @@ export {
 	Dropdown,
 	FilterButton,
 	FilterGroup,
+	Flyout,
+	FlyoutItem,
 	Header,
 	IconButton,
 	IconCard,
