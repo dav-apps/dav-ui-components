@@ -27,7 +27,7 @@ module.exports = {
 		{
 			title: "FlyoutItems",
 			template: `
-				<div style="width: 260px">
+				<div style="display: flex; flex-direction: column; gap: 4px; width: 260px">
 					<dav-flyout-item>
 						<i slot="icon" class="fa-solid fa-circle-user"></i>
 						My account

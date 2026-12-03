@@ -11,7 +11,8 @@ Releases before v1.17 are not documented here.
   `anchor` to the id of that element (otherwise the previous sibling is used),
   `align` (`"start"`, `"center"`, `"end"`) and `width`; `headline`, `subhead`
   and `imageSrc` add a header. Opens in the top layer and dispatches `dismiss`
-  on a click outside, a click on an item or Escape.
+  on a click outside, a click on an item or Escape. Opens above the element
+  when there is not enough space below.
 - **FlyoutItem**: new component for the entries of a flyout, with an `icon`
   slot, `href` and `target` for links, `selected` and `disabled`.
 

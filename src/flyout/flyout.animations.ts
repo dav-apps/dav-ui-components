@@ -1,7 +1,8 @@
-export function flyoutIn(panel: HTMLElement): Animation {
+/** above: the panel opens above its anchor and moves in from below */
+export function flyoutIn(panel: HTMLElement, above: boolean): Animation {
 	return panel.animate(
 		[
-			{ transform: "scale(0.96) translateY(-4px)", opacity: 0 },
+			{ transform: `scale(0.96) translateY(${above ? 4 : -4}px)`, opacity: 0 },
 			{ transform: "none", opacity: 1 }
 		],
 		{
@@ -11,11 +12,11 @@ export function flyoutIn(panel: HTMLElement): Animation {
 	)
 }
 
-export function flyoutOut(panel: HTMLElement): Animation {
+export function flyoutOut(panel: HTMLElement, above: boolean): Animation {
 	return panel.animate(
 		[
 			{ transform: "none", opacity: 1 },
-			{ transform: "scale(0.96) translateY(-4px)", opacity: 0 }
+			{ transform: `scale(0.96) translateY(${above ? 4 : -4}px)`, opacity: 0 }
 		],
 		{
 			duration: 140,

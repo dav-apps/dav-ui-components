@@ -50,6 +50,8 @@ export class Flyout extends LitElement {
 	@property({ type: Number }) width: number = 260
 
 	private animation: Animation = null
+	// Whether the panel opens above the anchor, because it does not fit below
+	private above: boolean = false
 
 	connectedCallback() {
 		super.connectedCallback()
@@ -106,7 +108,7 @@ export class Flyout extends LitElement {
 			this.position()
 			this.followAnchor(true)
 			if (animate && !this.prefersReducedMotion())
-				this.animation = flyoutIn(this.panel)
+				this.animation = flyoutIn(this.panel, this.above)
 		})
 	}
 
@@ -130,7 +132,7 @@ export class Flyout extends LitElement {
 			return
 		}
 
-		this.animation = flyoutOut(this.panel)
+		this.animation = flyoutOut(this.panel, this.above)
 		this.animation.onfinish = close
 	}
 
@@ -160,7 +162,8 @@ export class Flyout extends LitElement {
 		return this.previousElementSibling
 	}
 
-	// The panel sits fixed below the anchor, the arrow points to its center
+	// The panel sits fixed below the anchor, or above it when there is not enough
+	// space below and more above. The arrow points to the center of the anchor.
 	private position = () => {
 		const anchor = this.getAnchorElement()
 		if (anchor == null || this.panel == null) return
@@ -186,9 +189,18 @@ export class Flyout extends LitElement {
 			Math.min(left, window.innerWidth - width - edgeMargin)
 		)
 
-		this.panel.style.top = `${rect.bottom + anchorGap}px`
 		this.panel.style.left = `${left}px`
 		this.panel.style.width = `${width}px`
+
+		// Measured after setting the width, which can change the height
+		const height = this.panel.offsetHeight
+		const spaceBelow = window.innerHeight - rect.bottom - anchorGap - edgeMargin
+		const spaceAbove = rect.top - anchorGap - edgeMargin
+		this.above = height > spaceBelow && spaceAbove > spaceBelow
+		this.panel.classList.toggle("above", this.above)
+		this.panel.style.top = this.above
+			? `${rect.top - anchorGap - height}px`
+			: `${rect.bottom + anchorGap}px`
 
 		const arrowLeft = Math.max(
 			edgeMargin + arrowSize,
@@ -197,7 +209,7 @@ export class Flyout extends LitElement {
 		// The arrow is positioned inside the panel's 1px border
 		this.arrow.style.left = `${arrowLeft - arrowSize - 1}px`
 		// Grow out of the arrow
-		this.panel.style.transformOrigin = `${arrowLeft}px 0`
+		this.panel.style.transformOrigin = `${arrowLeft}px ${this.above ? "100%" : "0"}`
 	}
 
 	private documentClick = (event: MouseEvent) => {

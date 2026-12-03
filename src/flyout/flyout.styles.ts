@@ -48,6 +48,15 @@ export const flyoutStyles = css`
 		transform: rotate(45deg);
 	}
 
+	/* Below the panel, pointing down to the anchor */
+	.flyout.above .arrow {
+		top: auto;
+		bottom: -7px;
+		border: none;
+		border-bottom: 1px solid rgb(var(--dav-color-outline-rgb), 0.15);
+		border-right: 1px solid rgb(var(--dav-color-outline-rgb), 0.15);
+	}
+
 	.header {
 		display: flex;
 		align-items: center;
