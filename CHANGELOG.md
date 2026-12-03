@@ -2,6 +2,19 @@
 
 Releases before v1.17 are not documented here.
 
+## Unreleased
+
+### Added
+
+- **Flyout**: new component, a panel below the element it belongs to with an
+  arrow pointing to it, e.g. an account menu at the profile button. Set
+  `anchor` to the id of that element (otherwise the previous sibling is used),
+  `align` (`"start"`, `"center"`, `"end"`) and `width`; `headline`, `subhead`
+  and `imageSrc` add a header. Opens in the top layer and dispatches `dismiss`
+  on a click outside, a click on an item or Escape.
+- **FlyoutItem**: new component for the entries of a flyout, with an `icon`
+  slot, `href` and `target` for links, `selected` and `disabled`.
+
 ## v1.22
 
 ### Added
