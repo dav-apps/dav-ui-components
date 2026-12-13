@@ -2,6 +2,13 @@
 
 Releases before v1.17 are not documented here.
 
+## Unreleased
+
+### Added
+
+- **Textfield**: add `aria-label` to name the input when it has no visible
+  `label`, e.g. when the label stands next to the textfield.
+
 ## v1.23
 
 ### Added

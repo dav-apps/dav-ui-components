@@ -3,6 +3,7 @@ import { customElement, property, state } from "lit/decorators.js"
 import { live } from "lit/directives/live.js"
 import { query } from "lit/decorators/query.js"
 import { classMap } from "lit/directives/class-map.js"
+import { ifDefined } from "lit/directives/if-defined.js"
 import { Settings } from "../types.js"
 import {
 	getSettings,
@@ -45,6 +46,7 @@ export class Textfield extends LitElement {
 	@property({ type: Number }) max: number = null
 	@property({ type: Number }) step: number = null
 	@property() errorMessage: string = ""
+	@property({ attribute: "aria-label" }) accessibleLabel: string | null = null
 
 	connectedCallback() {
 		super.connectedCallback()
@@ -124,6 +126,7 @@ export class Textfield extends LitElement {
 					id="textfield"
 					class=${classMap(this.textfieldInputClasses)}
 					name="textfield"
+					aria-label=${ifDefined(this.accessibleLabel ?? undefined)}
 					.value=${live(this.value)}
 					?aria-disabled=${this.disabled}
 					?readonly=${this.disabled}

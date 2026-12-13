@@ -52,6 +52,11 @@ module.exports = {
 		{
 			name: "errorMessage",
 			type: "String"
+		},
+		{
+			name: "aria-label",
+			type: "String",
+			values: "Accessible name of the input, for a textfield without label"
 		}
 	],
 	examples: [
