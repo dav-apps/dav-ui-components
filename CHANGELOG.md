@@ -2,6 +2,14 @@
 
 Releases before v1.17 are not documented here.
 
+## v1.24.1
+
+### Fixed
+
+- **ContextMenu**: open above the requested position when there is not enough
+  space below. Keep the menu within the viewport when scrolling, resizing the
+  window or changing the menu items. Allow scrolling inside oversized menus.
+
 ## v1.24
 
 ### Added
