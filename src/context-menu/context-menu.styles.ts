@@ -2,7 +2,10 @@ import { css } from "@lit/reactive-element"
 
 export const contextMenuStyles = css`
 	.container {
-		position: absolute;
+		position: fixed;
+		width: max-content;
+		box-sizing: border-box;
+		overflow: auto;
 		background-color: rgb(var(--dav-color-surface-rgb), 0.75);
 		border: 1px solid rgb(var(--dav-color-outline-rgb), 0.12);
 		border-radius: 6px;
